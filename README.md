@@ -20,10 +20,10 @@ The page is one long scrollable document, broken into numbered sections (each ha
 | # | Section id | Content |
 |---|-----------|---------|
 | 00 | `#photo` | Portrait photo |
-| 01 | `#about` | About Me summary |
+| 01 | `#about` | About Me summary, plus a **Career Aim** card (goal of becoming a network engineer and what is being worked on now) |
 | 02 | `#education` | Degree, year, college |
 | 03 | `#skills` | Programming languages, tools, core subjects (tag chips) |
-| 04 | `#project` | Featured project card with a link to its GitHub repo |
+| 04 | `#project` | Project cards (YouTube Video Downloader, Personal Expense Tracker, Subnet Lab, Network Scanner), each with GitHub and, where available, live website links |
 | 05 | `#interests` | Areas of interest (grid of items) |
 | 06 | `#goals` | Learning goals |
 | 07 | `#strengths` | Personal strengths (grid of items) |
@@ -34,6 +34,9 @@ The page is one long scrollable document, broken into numbered sections (each ha
 A sticky header at the top (`GIRISH M` + nav links) stays visible while scrolling, so visitors can jump between sections (Photo, About, Education, Skills, ...).
 
 ## Key design/interaction details
+
+- **Hero connect hub** — the right side of the title block holds an animated inline SVG: a central `GM` node linked to three clickable pills (Email, GitHub, LinkedIn). The links flow with a dashed animation, small packets travel between the hub and each pill (added by a small script using SVG `animateMotion`), and the hub pulses. Hovering or keyboard-focusing a pill scales it, turns it red and speeds up its line. The pills use the same `mailto:` and profile URLs as the Contact section, so update both places if they change. On screens narrower than 680px it moves below the intro text, and it is simplified when "reduced motion" is enabled.
+- **Career Aim card (`#about`)** — a second card under About Me with a pulsing label, a status chip for each current activity, and list items that slide in when the card scrolls into view. Edit the `<li>` items inside `.aim-list` to change what you are currently working on.
 
 - **Contact links (`#contact`)** — each is a full-width row showing a label (Email/GitHub/LinkedIn), the actual handle (e.g. `girishkannan193@gmail.com`, `@girishdev10`, `Girish M`), and a `→` arrow. Clicking opens `mailto:` for email, or the profile in a new tab for GitHub/LinkedIn. There is intentionally **no contact form** — it's link-only, so there's no backend needed to receive messages.
 - **Project link (`#project`)** — styled as a small pill/button ("View GitHub Repository →"), not a heading, so it visually reads as a link rather than a page title.
@@ -52,7 +55,7 @@ All script logic is in the single `<script>` block near the end of the file:
 
 - **Text content**: find the relevant `<section id="...">` block and edit the text directly.
 - **Contact info**: update the `mailto:`, GitHub, and LinkedIn URLs plus their `<span class="value">` text inside `#contact`.
-- **Project repo link**: update the `href` on the `.project-link` anchor inside `#project`.
+- **Projects**: each project is a `<div class="project">` inside `#project`. To add one, copy an existing block and change the title, description and `.project-link` URLs. Use one link for a GitHub repo, and add a second `.project-link` for a live website if the project has one.
 - **Photo**: the portrait is embedded directly as a Base64 data URI inside the `<img>` tag in `#photo` — to change it, replace that `src` with a new Base64 string (or swap to a normal image file path/URL).
 - **Colors/theme**: CSS custom properties (`--red`, `--cyan`, `--gold`, `--text`, `--surface`, etc.) are defined near the top of `<style>` — change these to re-theme the whole site.
 

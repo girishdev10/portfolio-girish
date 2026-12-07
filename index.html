@@ -221,6 +221,7 @@
   }
   .tb-main{
     padding: 2.6rem 1.6rem 1.8rem;
+    position: relative;
   }
   .tb-eyebrow{
     font-family: var(--mono);
@@ -322,6 +323,64 @@
   }
   @media (prefers-reduced-motion: reduce){ .type-cursor{ animation: none; } }
   @keyframes blinkcur{ 50%{ opacity: 0; } }
+
+  /* ===== HERO CONNECT HUB ===== */
+  .net-art{ position:absolute; right:1.5rem; top:50%; transform:translateY(-50%); width:min(330px,42%); }
+  .na-cap{ font-family:var(--mono); font-size:0.64rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); display:flex; align-items:center; gap:0.45rem; margin-bottom:0.45rem; }
+  .na-dot{ width:6px; height:6px; border-radius:50%; background:var(--red); animation:pulsedot 1.6s ease-in-out infinite; }
+  @keyframes pulsedot{ 50%{ opacity:0.25; transform:scale(0.7); } }
+  .net-art svg{ width:100%; height:auto; display:block; border:1px dashed var(--line); border-radius:4px; background:rgba(13,39,64,0.4); }
+  .net-art .nd{ opacity:0; animation:ndin 0.6s ease forwards; animation-delay:var(--d,0s); transform-box:fill-box; transform-origin:center; }
+  @keyframes ndin{ from{ opacity:0; transform:scale(0.7); } to{ opacity:1; transform:none; } }
+  .net-art .nd rect{ fill:var(--bg-deep); stroke:var(--cyan); stroke-width:1.4; transition:fill 0.25s ease, stroke 0.25s ease; }
+  .net-art .nd circle.hub{ fill:var(--bg-deep); stroke:var(--red); stroke-width:1.6; }
+  .net-art .nd text{ font-family:var(--mono); font-size:10px; fill:var(--cyan); text-anchor:middle; letter-spacing:0.06em; }
+  .net-art .nd text.hubtx{ fill:var(--red); font-size:15px; font-weight:700; letter-spacing:0.02em; }
+  .net-art .nd text.gw{ font-size:8px; fill:var(--text-dim); letter-spacing:0; }
+  .net-art .nd text.ar{ fill:var(--gold); transition:transform 0.25s ease; }
+  .net-art .lk{ fill:none; stroke:var(--cyan); stroke-opacity:0.55; stroke-width:1.2; stroke-dasharray:4 4; animation:lkflow 1.4s linear infinite; transition:stroke 0.25s ease, stroke-opacity 0.25s ease; }
+  @keyframes lkflow{ to{ stroke-dashoffset:-16; } }
+  .net-art .ring{ fill:none; stroke:var(--red); stroke-width:1.2; transform-box:fill-box; transform-origin:center; animation:ringp 2.4s ease-out infinite; }
+  @keyframes ringp{ 0%{ opacity:0.75; transform:scale(1); } 100%{ opacity:0; transform:scale(1.9); } }
+  .net-art .lnk, .net-art .lnk:hover{ cursor:pointer; outline:none; text-decoration:none; }
+  .net-art .pill{ transition:transform 0.25s ease; transform-box:fill-box; transform-origin:center; }
+  .net-art .lnk:hover .pill, .net-art .lnk:focus-visible .pill{ transform:scale(1.08); }
+  .net-art .lnk:hover rect, .net-art .lnk:focus-visible rect{ stroke:var(--red); fill:rgba(255,107,82,0.14); }
+  .net-art .lnk:hover .lk, .net-art .lnk:focus-visible .lk{ stroke:var(--red); stroke-opacity:1; animation-duration:0.5s; }
+  .net-art .lnk:hover text.ar, .net-art .lnk:focus-visible text.ar{ transform:translate(2px,-2px); }
+  @media (max-width:680px){
+    .net-art{ position:static; transform:none; width:100%; max-width:340px; margin:1.8rem 0 0; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .net-art .nd{ animation:none; opacity:1; }
+    .net-art .lk, .na-dot{ animation:none; }
+    .net-art .ring{ display:none; }
+    .net-art .pill, .net-art .nd text.ar{ transition:none; }
+  }
+
+  /* ===== CAREER AIM CARD ===== */
+  .card.aim{ border-left:3px solid var(--red); margin-top:1.2rem; }
+  .aim > *{ position:relative; z-index:1; }
+  .aim-top{ font-family:var(--mono); font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--red); display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem; }
+  .aim-top::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--red); animation:pulsedot 1.6s ease-in-out infinite; }
+  .aim-title{ font-family:var(--display); font-size:1.6rem; font-weight:700; color:var(--text); margin:0 0 0.7rem; text-transform:none; letter-spacing:normal; }
+  .aim-now{ font-family:var(--mono); font-size:0.68rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--text-dim); margin-top:1.3rem; }
+  .aim-list{ list-style:none; margin:0.5rem 0 0; padding:0; }
+  .aim-list li{ display:flex; gap:0.9rem; align-items:baseline; padding:0.6rem 0; border-top:1px dashed var(--line); font-size:0.95rem; opacity:0; transform:translateX(-12px); transition:opacity 0.5s ease, transform 0.5s ease; }
+  .aim-list li:first-child{ border-top:none; }
+  .aim.in .aim-list li{ opacity:1; transform:none; }
+  .aim.in .aim-list li:nth-child(2){ transition-delay:0.12s; }
+  .aim.in .aim-list li:nth-child(3){ transition-delay:0.24s; }
+  .aim.in .aim-list li:nth-child(4){ transition-delay:0.36s; }
+  .aim-list .st{ flex:0 0 5.6rem; text-align:center; font-family:var(--mono); font-size:0.62rem; letter-spacing:0.07em; text-transform:uppercase; color:var(--cyan); border:1px solid var(--line); border-radius:3px; padding:0.2rem 0.4rem; background:rgba(143,214,255,0.06); }
+  .aim-list li:first-child .st{ color:var(--red); border-color:var(--red); animation:stglow 2.2s ease-in-out infinite; }
+  @keyframes stglow{ 50%{ box-shadow:0 0 14px -2px rgba(255,107,82,0.55); } }
+  .aim-list b{ color:var(--text); font-weight:600; }
+  @media (max-width:520px){ .aim-list li{ flex-direction:column; gap:0.35rem; } .aim-list .st{ flex:none; } }
+  @media (prefers-reduced-motion: reduce){
+    .aim-list li{ opacity:1; transform:none; transition:none; }
+    .aim-top::before, .aim-list li:first-child .st{ animation:none; }
+  }
 
   /* ===== PHOTO / ELEVATION ===== */
   .elevation{
@@ -808,6 +867,27 @@
         <div class="cn-top">whoami</div>
         <pre id="loveCode"></pre>
       </div>
+      <div class="net-art">
+        <div class="na-cap"><span class="na-dot"></span>Fig. A — Let's connect</div>
+        <svg viewBox="0 0 300 280" role="group" aria-label="Contact links: Email, GitHub and LinkedIn">
+          <defs><pattern id="gp" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M15 0H0V15" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="0.6"/></pattern></defs>
+          <rect width="300" height="280" fill="url(#gp)"/>
+          <circle class="ring" cx="150" cy="140" r="30"/>
+          <g class="nd" style="--d:0.1s"><circle class="hub" cx="150" cy="140" r="30"/><text class="hubtx" x="150" y="145">GM</text></g>
+          <a class="lnk" href="mailto:girishm.dev.10@gmail.com" aria-label="Email Girish">
+            <path id="l1" class="lk" d="M150 110 V57"/>
+            <g class="nd" style="--d:0.4s"><g class="pill"><rect x="104" y="23" width="92" height="34" rx="4"/><text x="146" y="44">EMAIL</text><text class="ar" x="181" y="44">↗</text></g><text class="gw" x="150" y="14">girishm.dev.10@gmail.com</text></g>
+          </a>
+          <a class="lnk" href="https://github.com/girishdev10" target="_blank" rel="noopener" aria-label="Girish on GitHub">
+            <path id="l2" class="lk" d="M126 159 L78 198"/>
+            <g class="nd" style="--d:0.6s"><g class="pill"><rect x="9" y="198" width="92" height="34" rx="4"/><text x="51" y="219">GITHUB</text><text class="ar" x="86" y="219">↗</text></g><text class="gw" x="55" y="247">@girishdev10</text></g>
+          </a>
+          <a class="lnk" href="https://www.linkedin.com/in/girish-m-246625331/" target="_blank" rel="noopener" aria-label="Girish on LinkedIn">
+            <path id="l3" class="lk" d="M174 159 L222 198"/>
+            <g class="nd" style="--d:0.8s"><g class="pill"><rect x="199" y="198" width="92" height="34" rx="4"/><text x="241" y="219">LINKEDIN</text><text class="ar" x="276" y="219">↗</text></g><text class="gw" x="245" y="247">Girish M</text></g>
+          </a>
+        </svg>
+      </div>
     </div>
     <div class="tb-grid">
       <div class="tb-cell">
@@ -850,6 +930,18 @@
   <h2 class="section-title">About Me</h2>
   <div class="card">
     <p>I am a curious and dedicated learner who enjoys solving problems through programming. I like understanding how computers work, exploring new technologies, and improving my technical skills through self-learning and personal projects.</p>
+  </div>
+  <div class="card aim">
+    <div class="aim-top">Career aim</div>
+    <h3 class="aim-title">Becoming a Network Engineer</h3>
+    <p>I am building my skills step by step toward a career as a network engineer. I learn by doing: designing, building and testing real networking tools, and understanding how data travels from a computer to the wider internet.</p>
+    <div class="aim-now">Currently working on</div>
+    <ul class="aim-list">
+      <li><span class="st">In progress</span><span>Networking projects to sharpen my skills: <b>Subnet Lab</b> and <b>Network Scanner</b></span></li>
+      <li><span class="st">Practising</span><span>IP addressing, subnetting, VLSM and CIDR</span></li>
+      <li><span class="st">Exploring</span><span>Linux and network tools such as Nmap</span></li>
+      <li><span class="st">Learning</span><span>How routers, switches, DNS and DHCP work together</span></li>
+    </ul>
   </div>
 </section>
 
@@ -917,6 +1009,18 @@
     <p>Built a personal expense tracking website to record and organize expenses, review spending over time, manage categories and budgets, and visualize financial activity through charts. Designed for a clean, practical experience with a focus on making personal spending easier to understand.</p>
     <a class="project-link" href="https://girishdev10.github.io/PersonalExpenseTracker/" target="_blank" rel="noopener" aria-label="Open Personal Expense Tracker website">Open Live Website <span class="arrow">→</span></a>
     <a class="project-link" href="https://github.com/girishdev10/PersonalExpenseTracker" target="_blank" rel="noopener" aria-label="View Personal Expense Tracker GitHub repository">View GitHub Repository <span class="arrow">→</span></a>
+  </div>
+  <div class="project" style="margin-top: 1.2rem;">
+    <h3>Subnet Lab</h3>
+    <p>Built a browser-based IPv4 subnetting toolkit in a single HTML file, with no install and no backend. It includes a subnet calculator that links hosts and subnet counts together, a VLSM planner that expands the network automatically when address space runs out, an IP analyzer and a binary lab. Interactive subnet maps, saved history with CSV and JSON export, and light and dark themes make it useful for both learning and real network planning.</p>
+    <a class="project-link" href="https://girishdev10.github.io/Subnet-Lab/" target="_blank" rel="noopener" aria-label="Open Subnet Lab website">Open Live Website <span class="arrow">→</span></a>
+    <a class="project-link" href="https://github.com/girishdev10/Subnet-Lab" target="_blank" rel="noopener" aria-label="View Subnet Lab GitHub repository">View GitHub Repository <span class="arrow">→</span></a>
+  </div>
+
+  <div class="project" style="margin-top: 1.2rem;">
+    <h3>Network Scanner</h3>
+    <p>Local web UI for Nmap. Run real scans from your browser, watch live output, view results on an auto-updating network map, and export reports. Localhost-only, token-protected, no shell, with allow-list validation of every flag.</p>
+    <a class="project-link" href="https://github.com/girishdev10/Network-Scanner" target="_blank" rel="noopener" aria-label="View Network Scanner GitHub repository">View GitHub Repository <span class="arrow">→</span></a>
   </div>
 </section>
 
@@ -1119,6 +1223,27 @@
     }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
 
     targets.forEach(function(t){ obs.observe(t); });
+  })();
+
+  // Hero connect hub: packets travel between the GM hub and each contact link
+  (function(){
+    var svg = document.querySelector('.net-art svg');
+    if(!svg || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var NS = 'http://www.w3.org/2000/svg';
+    [['l1',2,0,0,'#8fd6ff'],['l1',2,1,1,'#ffd27a'],['l2',2,0.5,0,'#8fd6ff'],['l2',2,1.5,1,'#ffd27a'],
+     ['l3',2,0.9,0,'#8fd6ff'],['l3',2,1.9,1,'#ffd27a']].forEach(function(p){
+      var c = document.createElementNS(NS,'circle');
+      c.setAttribute('r','2.8'); c.setAttribute('fill',p[4]); c.setAttribute('opacity','0');
+      c.setAttribute('pointer-events','none');
+      var m = document.createElementNS(NS,'animateMotion');
+      m.setAttribute('dur',p[1]+'s'); m.setAttribute('begin',p[2]+'s'); m.setAttribute('repeatCount','indefinite');
+      m.setAttribute('calcMode','linear'); m.setAttribute('keyTimes','0;1'); m.setAttribute('keyPoints',p[3]?'1;0':'0;1');
+      var mp = document.createElementNS(NS,'mpath'); mp.setAttribute('href','#'+p[0]); m.appendChild(mp);
+      var a = document.createElementNS(NS,'animate');
+      a.setAttribute('attributeName','opacity'); a.setAttribute('values','0;1;1;0'); a.setAttribute('keyTimes','0;0.15;0.85;1');
+      a.setAttribute('dur',p[1]+'s'); a.setAttribute('begin',p[2]+'s'); a.setAttribute('repeatCount','indefinite');
+      c.appendChild(m); c.appendChild(a); svg.appendChild(c);
+    });
   })();
 </script>
 
